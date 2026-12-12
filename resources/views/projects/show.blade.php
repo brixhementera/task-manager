@@ -1,113 +1,214 @@
+
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-                {{ $project->name }}
-            </h2>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <p class="text-sm font-medium text-slate-500">Projects / Overview</p>
+                <h2 class="text-2xl font-semibold tracking-tight text-slate-900">
+                    {{ $project->name }}
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Review project information and track task progress.
+                </p>
+            </div>
 
             <a href="{{ route('projects.index') }}"
-               class="text-indigo-600 hover:text-indigo-800">
+               class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
                 Back to Projects
             </a>
         </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="space-y-6">
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+        <!-- Project Information -->
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
 
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
-                    Project Details
-                </h3>
-
-                <div class="mt-4 space-y-3 text-gray-700 dark:text-gray-300">
-
-                    <p>
-                        <strong>Project Name:</strong>
-                        {{ $project->name }}
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-slate-500">
+                        Project Information
                     </p>
 
-                    <p>
-                        <strong>Description:</strong>
+                    <h3 class="mt-2 text-xl font-semibold text-slate-900">
+                        {{ $project->name }}
+                    </h3>
+
+                    <p class="mt-3 text-sm leading-6 text-slate-600">
                         {{ $project->description ?? 'No description provided.' }}
                     </p>
 
-                    <p>
-                        <strong>Deadline:</strong>
-                        {{ $project->deadline ?? 'No deadline' }}
-                    </p>
-
-                    <div class="mt-6">
-                        <a href="{{ route('projects.tasks.index', $project) }}"
-                        class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
-                            View Project Tasks
-                        </a>
-                    </div>
-
-                    <p>
-                        <strong>Total Tasks:</strong>
-                        {{ $project->tasks->count() }}
-                    </p>
-
-                    <p>
-                        <strong>Completed Tasks:</strong>
-                        {{ $project->tasks->where('status', 'done')->count() }}
-                    </p>
-
-                </div>
-
-                <div class="mt-8">
-                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
-                        Project Tasks
-                    </h3>
-
-                    @if ($project->tasks->isEmpty())
-                        <p class="mt-3 text-gray-600 dark:text-gray-300">
-                            No tasks have been added to this project yet.
+                    <div class="mt-5">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Deadline
                         </p>
-                    @else
-                        <div class="mt-4 overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
 
-                                <thead>
-                                    <tr>
-                                        <th class="px-4 py-3 text-left">Task</th>
-                                        <th class="px-4 py-3 text-left">Assignee</th>
-                                        <th class="px-4 py-3 text-left">Status</th>
-                                        <th class="px-4 py-3 text-left">Priority</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-
-                                    @foreach ($project->tasks as $task)
-                                        <tr>
-                                            <td class="px-4 py-3">
-                                                {{ $task->title }}
-                                            </td>
-
-                                            <td class="px-4 py-3">
-                                                {{ $task->assignee?->name ?? 'Unassigned' }}
-                                            </td>
-
-                                            <td class="px-4 py-3">
-                                                {{ ucfirst(str_replace('_', ' ', $task->status)) }}
-                                            </td>
-
-                                            <td class="px-4 py-3">
-                                                {{ ucfirst($task->priority) }}
-                                            </td>
-                                        </tr>
-                                    @endforeach
-
-                                </tbody>
-                            </table>
-                        </div>
-                    @endif
+                        <p class="mt-1 text-sm font-medium text-slate-800">
+                            @if ($project->deadline)
+                                {{ \Carbon\Carbon::parse($project->deadline)->format('M d, Y') }}
+                            @else
+                                No deadline set
+                            @endif
+                        </p>
+                    </div>
                 </div>
+
+                <a href="{{ route('projects.tasks.index', $project) }}"
+                   class="inline-flex shrink-0 items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-700 transition">
+                    View Project Tasks
+                </a>
 
             </div>
         </div>
+
+        <!-- Project Statistics -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">
+                    Total Tasks
+                </p>
+
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
+                    {{ $project->tasks->count() }}
+                </p>
+
+                <p class="mt-1 text-sm text-slate-500">
+                    Tasks in this project
+                </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">
+                    Completed Tasks
+                </p>
+
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-green-700">
+                    {{ $project->tasks->where('status', 'done')->count() }}
+                </p>
+
+                <p class="mt-1 text-sm text-slate-500">
+                    Tasks successfully completed
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Project Tasks -->
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+
+            <div class="border-b border-slate-200 px-6 py-5">
+                <h3 class="text-base font-semibold text-slate-900">
+                    Project Tasks
+                </h3>
+
+                <p class="mt-1 text-sm text-slate-500">
+                    Overview of tasks associated with this project.
+                </p>
+            </div>
+
+            @if ($project->tasks->isEmpty())
+
+                <div class="px-6 py-14 text-center">
+                    <h4 class="text-base font-semibold text-slate-900">
+                        No tasks yet
+                    </h4>
+
+                    <p class="mt-1 text-sm text-slate-500">
+                        Start organizing your project by adding your first task.
+                    </p>
+
+                    <a href="{{ route('projects.tasks.index', $project) }}"
+                       class="mt-5 inline-flex items-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 transition">
+                        Go to Project Tasks
+                    </a>
+                </div>
+
+            @else
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200">
+
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                    Task
+                                </th>
+
+                                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                    Assignee
+                                </th>
+
+                                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                    Status
+                                </th>
+
+                                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                    Priority
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-100">
+
+                            @foreach ($project->tasks as $task)
+                                <tr class="hover:bg-slate-50 transition">
+
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm font-semibold text-slate-900">
+                                            {{ $task->title }}
+                                        </span>
+                                    </td>
+
+                                    <td class="px-6 py-4 text-sm text-slate-600">
+                                        {{ $task->assignee?->name ?? 'Unassigned' }}
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        @php
+                                            $statusClasses = match ($task->status) {
+                                                'done' => 'bg-green-50 text-green-700',
+                                                'in_progress' => 'bg-blue-50 text-blue-700',
+                                                default => 'bg-slate-100 text-slate-700',
+                                            };
+                                        @endphp
+
+                                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold {{ $statusClasses }}">
+                                            {{ ucfirst(str_replace('_', ' ', $task->status)) }}
+                                        </span>
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        @php
+                                            $priorityClasses = match ($task->priority) {
+                                                'high' => 'bg-red-50 text-red-700',
+                                                'medium' => 'bg-amber-50 text-amber-700',
+                                                default => 'bg-slate-100 text-slate-700',
+                                            };
+                                        @endphp
+
+                                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold {{ $priorityClasses }}">
+                                            {{ ucfirst($task->priority) }}
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            @endforeach
+
+                        </tbody>
+                    </table>
+                </div>
+
+            @endif
+
+            <div class="border-t border-slate-200 bg-slate-50 px-6 py-4">
+                <a href="{{ route('projects.tasks.index', $project) }}"
+                   class="text-sm font-semibold text-slate-700 hover:text-slate-900">
+                    View all project tasks →
+                </a>
+            </div>
+
+        </div>
+
     </div>
 </x-app-layout>

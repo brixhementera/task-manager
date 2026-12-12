@@ -1,50 +1,93 @@
+
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
+        <div>
+            <p class="text-sm font-medium text-slate-500">Workspace</p>
+            <h2 class="text-2xl font-semibold tracking-tight text-slate-900">
+                Dashboard
+            </h2>
+            <p class="mt-1 text-sm text-slate-500">
+                Here's an overview of your projects and tasks.
+            </p>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="space-y-8">
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Welcome Section -->
+        <div>
+            <h3 class="text-lg font-semibold text-slate-900">
+                Welcome back, {{ Auth::user()->name }}
+            </h3>
+            <p class="mt-1 text-sm text-slate-500">
+                Here's what's happening with your workspace.
+            </p>
+        </div>
 
-                <!-- My Projects -->
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200">
-                        My Projects
-                    </h3>
+        <!-- Statistics -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-                    <p class="text-3xl font-bold text-indigo-600 mt-2">
-                        {{ $projectsCount }}
-                    </p>
+            <!-- My Projects -->
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-slate-500">My Projects</p>
+                    <div class="rounded-lg bg-slate-100 p-2">
+                        <svg class="h-5 w-5 text-slate-600" fill="none"
+                             stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  stroke-width="1.8"
+                                  d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+                        </svg>
+                    </div>
                 </div>
 
-                <!-- Assigned Tasks -->
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200">
-                        Tasks Assigned to Me
-                    </h3>
+                <p class="mt-4 text-3xl font-semibold tracking-tight text-slate-900">
+                    {{ $projectsCount }}
+                </p>
+                <p class="mt-1 text-sm text-slate-500">Total projects you own</p>
+            </div>
 
-                    <p class="text-3xl font-bold text-indigo-600 mt-2">
-                        {{ $assignedTasksCount }}
-                    </p>
+            <!-- Assigned Tasks -->
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-slate-500">Assigned Tasks</p>
+                    <div class="rounded-lg bg-slate-100 p-2">
+                        <svg class="h-5 w-5 text-slate-600" fill="none"
+                             stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  stroke-width="1.8"
+                                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-7 8h6m-6 4h6"/>
+                        </svg>
+                    </div>
                 </div>
 
-                <!-- Open Tasks -->
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200">
-                        My Open Tasks
-                    </h3>
+                <p class="mt-4 text-3xl font-semibold tracking-tight text-slate-900">
+                    {{ $assignedTasksCount }}
+                </p>
+                <p class="mt-1 text-sm text-slate-500">Tasks assigned to you</p>
+            </div>
 
-                    <p class="text-3xl font-bold text-indigo-600 mt-2">
-                        {{ $openTasksCount }}
-                    </p>
+            <!-- Open Tasks -->
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-slate-500">Open Tasks</p>
+                    <div class="rounded-lg bg-slate-100 p-2">
+                        <svg class="h-5 w-5 text-slate-600" fill="none"
+                             stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  stroke-width="1.8"
+                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
                 </div>
 
+                <p class="mt-4 text-3xl font-semibold tracking-tight text-slate-900">
+                    {{ $openTasksCount }}
+                </p>
+                <p class="mt-1 text-sm text-slate-500">Tasks still in progress</p>
             </div>
 
         </div>
+
     </div>
 </x-app-layout>
