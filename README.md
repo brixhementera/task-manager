@@ -48,6 +48,8 @@ A task management web application built with Laravel. It allows users to organiz
 - Create, view, edit, and delete tags.
 - Prevent duplicate tag names.
 - Display the number of tasks associated with each tag.
+- When a tag is deleted, its associated records in the `tag_task` pivot table are automatically deleted through cascading foreign keys.
+- Deleting a tag does not delete the tasks associated with it.
 
 ## Technologies Used
 

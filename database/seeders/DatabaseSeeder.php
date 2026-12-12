@@ -6,7 +6,6 @@ use App\Models\User;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\Tag;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -16,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create 3 users.
+        // Create exactly 3 users.
         $users = User::factory()->count(3)->create();
 
         // Set the first user as our test account.
@@ -26,13 +25,14 @@ class DatabaseSeeder extends Seeder
             'password' => 'password',
         ]);
 
-        // Create exactly 5 tags.
+        // Create exactly 6 tags.
         $tagNames = [
             'Development',
             'Design',
             'Testing',
             'Documentation',
             'Bug Fix',
+            'Urgent',
         ];
 
         $tags = collect();
@@ -41,10 +41,10 @@ class DatabaseSeeder extends Seeder
             $tags->push(Tag::create(['name' => $name]));
         }
 
-        // Create 3 projects with random owners.
+        // Create exactly 5 projects with random owners.
         $projects = collect();
 
-        for ($i = 0; $i < 3; $i++) {
+        for ($i = 0; $i < 5; $i++) {
             $projects->push(
                 Project::factory()->create([
                     'user_id' => $users->random()->id,
@@ -52,9 +52,9 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // Create 5 tasks for each project.
+        // Create exactly 6 tasks for each project (30 total).
         foreach ($projects as $project) {
-            for ($i = 0; $i < 5; $i++) {
+            for ($i = 0; $i < 6; $i++) {
                 $task = Task::factory()->create([
                     'project_id' => $project->id,
                     'assigned_to' => $users->random()->id,

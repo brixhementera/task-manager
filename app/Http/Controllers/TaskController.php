@@ -12,20 +12,24 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
+    
     public function index(Project $project)
     {
+        /** @var User $user */
         $user = Auth::user();
 
         $isProjectOwner = $project->user_id === $user->id;
 
-        $hasAssignedTasks = $project->tasks()
-            ->where('assigned_to', $user->id)
-            ->exists();
+        $query = $project->tasks()
+            ->with(['assignee', 'tags']);
 
-        abort_unless($isProjectOwner || $hasAssignedTasks, 403);
+        // Project owners can see all tasks.
+        // Assignees can only see tasks assigned to them.
+        if (!$isProjectOwner) {
+            $query->where('assigned_to', $user->id);
+        }
 
-        $tasks = $project->tasks()
-            ->with(['assignee', 'tags'])
+        $tasks = $query
             ->latest()
             ->paginate(10);
 

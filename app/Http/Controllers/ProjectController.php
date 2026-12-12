@@ -57,16 +57,23 @@ class ProjectController extends Controller
             ->with('success', 'Project created successfully.');
     }
 
-    public function show(Project $project)
+    public function show(Request $request, Project $project)
     {
         Gate::authorize('view', $project);
 
-        $project->load([
-            'tasks.assignee',
-            'tasks.tags',
+        $validated = $request->validate([
+            'status' => ['nullable', 'in:todo,in_progress,done'],
         ]);
 
-        return view('projects.show', compact('project'));
+        $tasks = $project->tasks()
+            ->with(['assignee', 'tags'])
+            ->when($validated['status'] ?? null, function ($query, $status) {
+                $query->where('status', $status);
+            })
+            ->latest()
+            ->get();
+
+        return view('projects.show', compact('project', 'tasks'));
     }
 
     public function edit(Project $project)
